@@ -1,6 +1,7 @@
 import Pillage, { COMPLETE, TARGET } from '../Pillage';
 import Effect from '@civ-clone/core-rule/Effect';
 import Generator from '@civ-clone/core-world-generator/Generator';
+import MovementCost from '@civ-clone/core-unit/Rules/MovementCost';
 import PendingEffect from '@civ-clone/core-pending-effect/PendingEffect';
 import PendingEffectRegistry from '@civ-clone/core-pending-effect/PendingEffectRegistry';
 import PillageTarget from '../Rules/PillageTarget';
@@ -79,6 +80,8 @@ describe('Pillage with `PillageTarget`', (): void => {
       };
 
     ruleRegistry.register(
+      // A turn's work: with none, it would finish as it's ordered.
+      new MovementCost(new Effect((): number => 1)),
       new Pillaged(
         new Effect((pillagedTile: Tile, improvement: TileImprovement): void => {
           pillaged.push(improvement);
@@ -100,7 +103,7 @@ describe('Pillage with `PillageTarget`', (): void => {
 
       expect(pillaged).to.deep.equal([road]);
       expect(pendingEffect.handler()).to.equal(COMPLETE);
-      expect(pendingEffect.data()).to.deep.equal({ endTurn: '3' });
+      expect(pendingEffect.data()).to.deep.equal({ endTurn: '4' });
     });
 
     it("pillages the player's choice when it is on the tile, and the first improvement when it isn't", (): void => {
@@ -155,7 +158,7 @@ describe('Pillage with `PillageTarget`', (): void => {
         [, mine] = build(Road, Mine);
 
       expect(pillage(mine).data()).to.deep.equal({
-        endTurn: '3',
+        endTurn: '4',
         [TARGET]: 'Mine',
       });
     });
