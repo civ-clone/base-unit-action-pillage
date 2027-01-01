@@ -1,6 +1,7 @@
 import Effect from '@civ-clone/core-rule/Effect';
 import Generator from '@civ-clone/core-world-generator/Generator';
 import Pillage from '../Pillage';
+import PillagedBy from '../Rules/PillagedBy';
 import Pillaged from '@civ-clone/core-tile-improvement/Rules/Pillaged';
 import Player from '@civ-clone/core-player/Player';
 import RuleRegistry from '@civ-clone/core-rule/RuleRegistry';
@@ -55,6 +56,29 @@ describe('Pillage', (): void => {
       first,
       second,
     ]);
+  });
+
+  it('says who did it first, while the improvement is there', (): void => {
+    const { pillage, pillaged, ruleRegistry, tile, tileImprovementRegistry } =
+        setUp(),
+      improvement = new TileImprovement(tile, ruleRegistry),
+      by: [Unit, Tile, TileImprovement, number][] = [];
+
+    tileImprovementRegistry.register(improvement);
+    ruleRegistry.register(
+      new PillagedBy(
+        new Effect((...args: [Unit, Tile, TileImprovement]): void => {
+          by.push([...args, pillaged.length]);
+        })
+      )
+    );
+
+    pillage();
+
+    expect(by.length).to.equal(1);
+    expect(by[0][0]).to.be.instanceOf(Unit);
+    expect(by[0].slice(1)).to.deep.equal([tile, improvement, 0]);
+    expect(pillaged.length).to.equal(1);
   });
 
   it('does nothing on a tile with no improvement', (): void => {

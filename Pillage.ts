@@ -20,6 +20,7 @@ import DelayedAction from '@civ-clone/core-unit/DelayedAction';
 import Moved from '@civ-clone/core-unit/Rules/Moved';
 import MovementCost from '@civ-clone/core-unit/Rules/MovementCost';
 import Pillaged from '@civ-clone/core-tile-improvement/Rules/Pillaged';
+import PillagedBy from './Rules/PillagedBy';
 import PillageTarget from './Rules/PillageTarget';
 import Pillaging from './Rules/Pillaging';
 import Tile from '@civ-clone/core-world/Tile';
@@ -139,6 +140,10 @@ export class Pillage extends DelayedAction {
     if (!improvement || !candidates.includes(improvement)) {
       return;
     }
+
+    action
+      .ruleRegistry()
+      .process(PillagedBy, action.unit(), action.from(), improvement);
 
     // Through the `Pillaged` rules, as building one goes through `Built`, so the ruleset takes the improvement off
     //  the tile and refreshes the square's yields (civ-clone/web-renderer#413).
