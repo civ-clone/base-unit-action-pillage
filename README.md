@@ -19,6 +19,8 @@ This package provides the `Pillage` `Action` for `Unit`s.
   `pillageable` (the ruleset's list, as given to base-unit-action-rules' `pillageCriteria`), the first in `order`
   (improvement types, most preferred first, or a function of the unit and the tile giving them), or `null` when none
   is.
+- `PillagedBy(unit, tile, improvement)`: rules for what comes of it, gold for the unit's player say. They run first, with
+  the improvement still on the tile.
 - `Pillageable`: rules saying that an improvement the ruleset doesn't list can be pillaged too, such as an add-on's own. One
   saying so is enough.
 - `lib/mayBePillaged`: `mayBePillaged(ruleRegistry, listed)` is the ruleset's list and those rules together, to give to

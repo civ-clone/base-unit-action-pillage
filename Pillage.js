@@ -9,6 +9,7 @@ const DelayedAction_1 = require("@civ-clone/core-unit/DelayedAction");
 const Moved_1 = require("@civ-clone/core-unit/Rules/Moved");
 const MovementCost_1 = require("@civ-clone/core-unit/Rules/MovementCost");
 const Pillaged_1 = require("@civ-clone/core-tile-improvement/Rules/Pillaged");
+const PillagedBy_1 = require("./Rules/PillagedBy");
 const PillageTarget_1 = require("./Rules/PillageTarget");
 const Pillaging_1 = require("./Rules/Pillaging");
 const registerDelayedAction_1 = require("@civ-clone/core-unit/registerDelayedAction");
@@ -88,6 +89,9 @@ class Pillage extends DelayedAction_1.default {
         if (!improvement || !candidates.includes(improvement)) {
             return;
         }
+        action
+            .ruleRegistry()
+            .process(PillagedBy_1.default, action.unit(), action.from(), improvement);
         // Through the `Pillaged` rules, as building one goes through `Built`, so the ruleset takes the improvement off
         //  the tile and refreshes the square's yields (civ-clone/web-renderer#413).
         action.ruleRegistry().process(Pillaged_1.default, action.from(), improvement);
